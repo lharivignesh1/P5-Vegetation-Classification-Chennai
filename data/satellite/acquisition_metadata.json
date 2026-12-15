@@ -1,0 +1,89 @@
+{
+  "source": "Copernicus Sentinel-2 Level-2A Surface Reflectance (Harmonized via Microsoft Planetary Computer STAC)",
+  "equivalent_gee_collection": "COPERNICUS/S2_SR_HARMONIZED",
+  "study_area": "Chennai, Tamil Nadu, India",
+  "date_range": "2025-01-01/2025-03-31",
+  "max_cloud_cover_filter_pct": 20.0,
+  "crs": "EPSG:32644",
+  "resolution_m": 10.0,
+  "width": 2164,
+  "height": 4235,
+  "bands": [
+    "B2",
+    "B3",
+    "B4",
+    "B8",
+    "B11",
+    "B12"
+  ],
+  "swir_resampling": "bilinear from native 20 m to 10 m grid",
+  "aoi_pixels": 4410240,
+  "valid_common_pixels": 4410230,
+  "coverage_pct": 100.0,
+  "scenes_used": [
+    {
+      "id": "S2B_MSIL2A_20250223T045719_R119_T44PLV_20250223T073037",
+      "datetime": "2025-02-23T04:57:19.024000+00:00",
+      "mgrs_tile": "44PLV",
+      "cloud_cover_pct": 0.230519,
+      "processing_baseline": "05.11",
+      "valid_aoi_pixels": 311029
+    },
+    {
+      "id": "S2B_MSIL2A_20250213T045829_R119_T44PLV_20250213T070437",
+      "datetime": "2025-02-13T04:58:29.024000+00:00",
+      "mgrs_tile": "44PLV",
+      "cloud_cover_pct": 1.400713,
+      "processing_baseline": "05.11",
+      "valid_aoi_pixels": 311033
+    },
+    {
+      "id": "S2B_MSIL2A_20250325T045659_R119_T44PLV_20250325T074633",
+      "datetime": "2025-03-25T04:56:59.024000+00:00",
+      "mgrs_tile": "44PLV",
+      "cloud_cover_pct": 2.194214,
+      "processing_baseline": "05.11",
+      "valid_aoi_pixels": 297720
+    },
+    {
+      "id": "S2B_MSIL2A_20250203T045929_R119_T44PLV_20250203T070121",
+      "datetime": "2025-02-03T04:59:29.024000+00:00",
+      "mgrs_tile": "44PLV",
+      "cloud_cover_pct": 2.30471,
+      "processing_baseline": "05.11",
+      "valid_aoi_pixels": 303964
+    },
+    {
+      "id": "S2B_MSIL2A_20250213T045829_R119_T44PMV_20250213T070437",
+      "datetime": "2025-02-13T04:58:29.024000+00:00",
+      "mgrs_tile": "44PMV",
+      "cloud_cover_pct": 0.854373,
+      "processing_baseline": "05.11",
+      "valid_aoi_pixels": 4409937
+    },
+    {
+      "id": "S2B_MSIL2A_20250223T045719_R119_T44PMV_20250223T073037",
+      "datetime": "2025-02-23T04:57:19.024000+00:00",
+      "mgrs_tile": "44PMV",
+      "cloud_cover_pct": 1.537407,
+      "processing_baseline": "05.11",
+      "valid_aoi_pixels": 4370046
+    },
+    {
+      "id": "S2B_MSIL2A_20250315T045659_R119_T44PMV_20250315T083847",
+      "datetime": "2025-03-15T04:56:59.024000+00:00",
+      "mgrs_tile": "44PMV",
+      "cloud_cover_pct": 3.232839,
+      "processing_baseline": "05.11",
+      "valid_aoi_pixels": 4054227
+    },
+    {
+      "id": "S2C_MSIL2A_20250320T045721_R119_T44PMV_20250320T093157",
+      "datetime": "2025-03-20T04:57:21.025000+00:00",
+      "mgrs_tile": "44PMV",
+      "cloud_cover_pct": 4.540071,
+      "processing_baseline": "05.11",
+      "valid_aoi_pixels": 4392571
+    }
+  ]
+}
