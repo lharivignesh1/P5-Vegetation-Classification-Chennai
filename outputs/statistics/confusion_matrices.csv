@@ -1,0 +1,4 @@
+method,actual_nonveg_pred_nonveg,actual_nonveg_pred_veg,actual_veg_pred_nonveg,actual_veg_pred_veg
+NDVI Thresholding,123,20,42,97
+Random Forest (11 predictors),127,16,32,107
+Random Forest (NDVI only),109,34,37,102

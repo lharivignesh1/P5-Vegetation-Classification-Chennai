@@ -1,0 +1,2 @@
+selected_threshold,selection_criterion,dev_samples_count,dev_overall_accuracy,dev_vegetation_precision,dev_vegetation_recall,dev_vegetation_f1,dev_balanced_accuracy
+0.3,vegetation_f1,608,0.8404605263157895,0.8722627737226277,0.7940199335548173,0.831304347826087,0.8400067094484184

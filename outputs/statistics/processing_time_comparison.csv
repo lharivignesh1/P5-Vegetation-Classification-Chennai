@@ -1,0 +1,3 @@
+method,training_or_tuning_sec,spatial_prediction_sec,total_sec
+NDVI Thresholding,0.48,0.3825,0.8625
+Random Forest (11 predictors),13.1024,8.1226,21.225

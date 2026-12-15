@@ -1,0 +1,5 @@
+code,category,pixel_count,area_m2,area_ha,area_km2,percentage
+0,Agreement: Both Non-Vegetation,2380423,238042300.0,23804.23,238.0423,53.975030780707584
+1,Agreement: Both Vegetation,1693466,169346600.0,16934.66,169.3466,38.39858692177052
+2,Disagreement: NDVI Vegetation / RF Non-Vegetation,210225,21022500.0,2102.25,21.0225,4.766758196284547
+3,Disagreement: NDVI Non-Vegetation / RF Vegetation,126116,12611600.0,1261.16,12.6116,2.8596241012373502

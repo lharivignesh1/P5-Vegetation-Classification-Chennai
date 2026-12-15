@@ -1,0 +1,63 @@
+2026-12-13 12:33:37,618 [INFO] P5_Main - Step 1/12: Validating mandatory input files...
+2026-12-13 12:33:37,619 [INFO] P5_Main - Steps 2-3/12: Loading and preprocessing Sentinel-2 imagery...
+2026-12-13 12:33:39,240 [INFO] preprocessing - Loaded Sentinel-2 imagery (2164x4235, CRS=EPSG:32644, res=10.0m, valid=4410230 px)
+2026-12-13 12:33:39,280 [INFO] P5_Main - Step 4/12: Calculating spectral indices (NDVI, SAVI, EVI, NDWI, NDBI)...
+2026-12-13 12:33:40,730 [INFO] spectral_indices - Exported NDVI.tif | mean=0.3021 median=0.2560 std=0.2198 range=[-1.0000, 0.9405]
+2026-12-13 12:33:41,645 [INFO] spectral_indices - Exported SAVI.tif | mean=0.1828 median=0.1549 std=0.1263 range=[-0.2862, 0.7870]
+2026-12-13 12:33:42,508 [INFO] spectral_indices - Exported EVI.tif | mean=0.2090 median=0.1782 std=0.1522 range=[-1.5000, 1.5000]
+2026-12-13 12:33:43,481 [INFO] spectral_indices - Exported NDWI.tif | mean=-0.3170 median=-0.3029 std=0.2024 range=[-0.8402, 1.0000]
+2026-12-13 12:33:44,466 [INFO] spectral_indices - Exported NDBI.tif | mean=0.0067 median=0.0260 std=0.1354 range=[-0.8214, 1.0000]
+2026-12-13 12:33:44,533 [INFO] P5_Main - Step 5/12: Preparing spatially separated independent reference samples...
+2026-12-13 12:33:45,381 [INFO] sample_preparation - Sampled 200/200 points for WorldCover 10 (Tree cover, class=1)
+2026-12-13 12:33:45,568 [INFO] sample_preparation - Sampled 60/60 points for WorldCover 20 (Shrubland, class=1)
+2026-12-13 12:33:45,777 [INFO] sample_preparation - Sampled 80/80 points for WorldCover 30 (Grassland, class=1)
+2026-12-13 12:33:45,959 [INFO] sample_preparation - Sampled 60/60 points for WorldCover 40 (Cropland, class=1)
+2026-12-13 12:33:46,143 [INFO] sample_preparation - Sampled 40/40 points for WorldCover 90 (Herbaceous wetland, class=1)
+2026-12-13 12:33:46,370 [WARNING] sample_preparation - No homogeneous pixels found for WorldCover class 95 (Mangroves)
+2026-12-13 12:33:46,733 [INFO] sample_preparation - Sampled 250/250 points for WorldCover 50 (Built-up, class=0)
+2026-12-13 12:33:47,020 [INFO] sample_preparation - Sampled 100/100 points for WorldCover 60 (Bare / sparse, class=0)
+2026-12-13 12:33:47,322 [INFO] sample_preparation - Sampled 100/100 points for WorldCover 80 (Permanent water bodies, class=0)
+2026-12-13 12:33:47,327 [INFO] sample_preparation - Total independent samples collected: 890 (Vegetation=440, Non-Vegetation=450)
+2026-12-13 12:33:47,481 [INFO] pyogrio._io - Created 890 records
+2026-12-13 12:33:47,482 [INFO] sample_preparation - Spatial block split complete | Dev=608 (Veg=301, NonVeg=307, blocks=86) | Test=282 (Veg=139, NonVeg=143, blocks=45)
+2026-12-13 12:33:47,522 [INFO] P5_Main - Step 6/12: Evaluating NDVI distribution and threshold classification...
+2026-12-13 12:33:47,867 [INFO] ndvi_classification - NDVI stats | min=-1.0000 max=0.9405 mean=0.3021 median=0.2560 std=0.2198
+2026-12-13 12:33:48,002 [INFO] ndvi_classification - Selected NDVI threshold = 0.30 (dev vegetation_f1=0.8313, balanced_acc=0.8400)
+2026-12-13 12:33:48,384 [INFO] ndvi_classification - Exported classification raster: C:\Users\lhari\OneDrive\Apps\Desktop\NASA\P5_Vegetation_Classification\outputs\rasters\NDVI_Threshold_Classification.tif
+2026-12-13 12:33:48,398 [INFO] P5_Main - Step 7/12: Training Random Forest classifier (11 predictors)...
+2026-12-13 12:34:01,430 [INFO] random_forest - Trained Random Forest (RF_300_depth20_leaf2) on 608 dev samples | OOB accuracy=0.8766
+2026-12-13 12:34:01,500 [INFO] random_forest - Saved Random Forest model to C:\Users\lhari\OneDrive\Apps\Desktop\NASA\P5_Vegetation_Classification\outputs\models\random_forest_vegetation.joblib
+2026-12-13 12:34:01,633 [INFO] P5_Main - Step 8/12: Generating Random Forest spatial classification raster...
+2026-12-13 12:34:09,737 [INFO] ndvi_classification - Exported classification raster: C:\Users\lhari\OneDrive\Apps\Desktop\NASA\P5_Vegetation_Classification\outputs\rasters\Vegetation_RF_Classification.tif
+2026-12-13 12:34:09,769 [INFO] P5_Main - Step 9/12: Computing independent accuracy metrics and feature importance...
+2026-12-13 12:34:09,863 [INFO] accuracy_evaluation - NDVI Thresholding | OA=78.01% | Veg F1=0.7578 | Balanced Acc=0.7790 | Kappa=0.5592
+2026-12-13 12:34:09,880 [INFO] accuracy_evaluation - Random Forest (11 predictors) | OA=82.98% | Veg F1=0.8168 | Balanced Acc=0.8289 | Kappa=0.6590
+2026-12-13 12:34:09,895 [INFO] accuracy_evaluation - Random Forest (NDVI only) | OA=74.82% | Veg F1=0.7418 | Balanced Acc=0.7480 | Kappa=0.4962
+2026-12-13 12:34:13,152 [INFO] random_forest - Top MDI features: NDWI, NDVI, SAVI, EVI, B12
+2026-12-13 12:34:13,153 [INFO] P5_Main - Step 10/12: Calculating area statistics, spatial agreement, and vector outputs...
+2026-12-13 12:34:13,637 [INFO] area_statistics - NDVI Thresholding Vegetation Area: 190.37 km2 (19036.91 ha | 43.17%)
+2026-12-13 12:34:13,638 [INFO] area_statistics - Random Forest Vegetation Area: 181.96 km2 (18195.86 ha | 41.26%)
+2026-12-13 12:36:18,924 [INFO] pyogrio._io - Created 2 records
+2026-12-13 12:36:18,966 [INFO] area_statistics - Exported vectorized classification layer: C:\Users\lhari\OneDrive\Apps\Desktop\NASA\P5_Vegetation_Classification\outputs\vectors\NDVI_Threshold_Vegetation.gpkg
+2026-12-13 12:38:19,601 [INFO] pyogrio._io - Created 2 records
+2026-12-13 12:38:19,641 [INFO] area_statistics - Exported vectorized classification layer: C:\Users\lhari\OneDrive\Apps\Desktop\NASA\P5_Vegetation_Classification\outputs\vectors\RandomForest_Vegetation.gpkg
+2026-12-13 12:38:19,744 [INFO] P5_Main - Step 11/12: Generating cartographic maps and analytical visualizations...
+2026-12-13 12:38:21,031 [INFO] visualization - Saved 01_chennai_study_area_map.png
+2026-12-13 12:38:23,332 [INFO] visualization - Saved 02_true_colour_composite.png
+2026-12-13 12:38:25,618 [INFO] visualization - Saved 03_false_colour_composite.png
+2026-12-13 12:38:27,914 [INFO] visualization - Saved 04_ndvi_map.png
+2026-12-13 12:38:29,635 [INFO] visualization - Saved 05_savi_map.png
+2026-12-13 12:38:31,484 [INFO] visualization - Saved 06_evi_map.png
+2026-12-13 12:38:33,656 [INFO] visualization - Saved 07_ndwi_map.png
+2026-12-13 12:38:35,480 [INFO] visualization - Saved 08_ndbi_map.png
+2026-12-13 12:38:36,133 [INFO] visualization - Saved 09_ndvi_histogram.png
+2026-12-13 12:38:36,562 [INFO] visualization - Saved 10_ndvi_threshold_sensitivity.png
+2026-12-13 12:38:38,465 [INFO] visualization - Saved 11_ndvi_classification_map.png
+2026-12-13 12:38:40,549 [INFO] visualization - Saved 12_rf_classification_map.png
+2026-12-13 12:38:41,061 [INFO] visualization - Saved 13_reference_samples_map.png
+2026-12-13 12:38:41,635 [INFO] visualization - Saved 14_confusion_matrices.png
+2026-12-13 12:38:42,017 [INFO] visualization - Saved 15_accuracy_comparison.png
+2026-12-13 12:38:42,580 [INFO] visualization - Saved 16_feature_importance.png
+2026-12-13 12:38:42,985 [INFO] visualization - Saved 17_vegetation_area_comparison.png
+2026-12-13 12:38:45,074 [INFO] visualization - Saved 18_spatial_agreement_map.png
+2026-12-13 12:38:45,077 [INFO] P5_Main - Step 12/12: Workflow completed successfully in 307.46 s (18 visual outputs).

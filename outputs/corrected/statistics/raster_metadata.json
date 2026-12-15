@@ -1,0 +1,36 @@
+{
+  "file": "C:\\Users\\lhari\\OneDrive\\Apps\\Desktop\\Nasa2\\NASA\\P5_Vegetation_Classification\\data\\satellite\\Chennai_Sentinel2_L2A_Median_10m.tif",
+  "crs": "EPSG:32644",
+  "resolution_m": [
+    10.0,
+    10.0
+  ],
+  "width": 2164,
+  "height": 4235,
+  "bounds": [
+    406090.0,
+    1420890.0,
+    427730.0,
+    1463240.0
+  ],
+  "band_names": [
+    "B2",
+    "B3",
+    "B4",
+    "B8",
+    "B11",
+    "B12"
+  ],
+  "band_descriptions": [
+    "B2",
+    "B3",
+    "B4",
+    "B8",
+    "B11",
+    "B12"
+  ],
+  "aoi_pixels": 4410240,
+  "valid_pixels": 4410230,
+  "invalid_aoi_pixels": 10,
+  "pixel_area_m2": 100.0
+}

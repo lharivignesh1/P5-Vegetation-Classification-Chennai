@@ -1,0 +1,13 @@
+attribute,stac_planetary_computer,google_earth_engine,comparison_status,notes
+execution_status,Executed (Verified),Pending (Auth Unavailable),GEE_PENDING,ee.Initialize() requires user authentication; STAC GeoTIFF is actual active input
+collection_id,sentinel-2-l2a,COPERNICUS/S2_SR_HARMONIZED,Equivalent,Both provide harmonized Sentinel-2 L2A surface reflectance
+date_range_inclusive,2025-01-01 to 2025-03-31,2025-01-01 to 2025-03-31 (filterDate end 2025-04-01),Aligned,Synced via config/project_config.yaml
+study_boundary,chennai_boundary.geojson (441.022 km2),Uploaded Asset Option 1 (chennai_boundary) / GAUL Option 2,Aligned (Option 1),GAUL 2015 (~174 km2) differs from expanded Greater Chennai (441.022 km2)
+crs,EPSG:32644,EPSG:32644,Aligned,WGS 84 / UTM Zone 44N
+resolution_m,10.0,10.0,Aligned,B11/B12 native 20 m aligned to 10 m grid
+bands,"B2,B3,B4,B8,B11,B12","B2,B3,B4,B8,B11,B12",Aligned,6 spectral bands
+cloud_filter_pct,< 20.0,< 20.0,Aligned,Scene-level cloud filter
+cloud_masking,SCL classes {0,1,3,8,9,10,11},QA60 (bits 10,11) + SCL {0,1,3,8,9,10,11},Aligned,GEE also masks QA60 cirrus/opaque bits
+spatial_extent_utm,"[406090.0, 1420890.0, 427730.0, 1463240.0]",Pending GEE export,Pending,Requires GEE export to compare pixel-level reflectance
+valid_pixel_coverage,4410230 / 4410240 (100.00%),Pending GEE export,Pending,Requires GEE export to compare valid pixel coverage
+reflectance_comparison,Actual STAC composite available,Pending GEE export,Pending,Will compare per-band mean/RMSE once GEE export is downloaded

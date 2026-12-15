@@ -1,0 +1,54 @@
+# Authoritative Configuration for Project P5
+# Both the Python pipeline and the Google Earth Engine (GEE) script generator
+# read their parameters from this single file.
+
+project_name: "Project P5: Comparative Assessment of NDVI Thresholding and Random Forest Machine Learning for Vegetation Mapping"
+study_area: "Chennai, Tamil Nadu, India"
+study_boundary: "data/boundaries/chennai_boundary.geojson"
+tamil_nadu_boundary: "data/boundaries/tamil_nadu_boundary.geojson"
+
+# Acquisition period (Jan-Mar 2025 post-Northeast Monsoon dry-season window)
+start_date: "2025-01-01"
+end_date: "2025-03-31"              # Inclusive end date for STAC / reporting
+gee_end_date_exclusive: "2025-04-01" # Exclusive end date for ee.ImageCollection.filterDate()
+
+cloud_threshold: 20.0
+satellite_collection: "COPERNICUS/S2_SR_HARMONIZED"
+stac_collection: "sentinel-2-l2a"
+stac_api_url: "https://planetarycomputer.microsoft.com/api/stac/v1"
+
+# Reference land-cover dataset (historical 2021 reference; temporal mismatch documented)
+reference_dataset: "ESA WorldCover 10m v200"
+reference_year: 2021
+reference_raster: "data/samples/Chennai_ESA_WorldCover_10m.tif"
+
+# Spatial grid & spectral bands
+target_crs: "EPSG:32644"
+target_resolution: 10.0
+required_bands:
+  - "B2"
+  - "B3"
+  - "B4"
+  - "B8"
+  - "B11"
+  - "B12"
+swir_native_resolution_m: 20.0
+swir_resampling_note: "B11 and B12 have native 20 m resolution; bilinear resampling to the 10 m grid aligns pixels without creating genuine 10 m SWIR information."
+
+# Google Earth Engine asset & export settings
+gee_asset_id: "projects/YOUR_GEE_CLOUD_PROJECT_ID/assets/chennai_boundary"
+gee_export_folder: "P5_Chennai_Vegetation"
+gee_export_prefix: "Chennai_Sentinel2_L2A_Median_10m"
+
+# Sampling & modeling parameters
+sampling:
+  samples_per_class: 450
+  block_size_m: 2000.0
+  dev_ratio: 0.70
+  min_spacing_px: 8
+  seed: 42
+
+# Output directories
+output_directory: "outputs/corrected"
+baseline_output_directory: "outputs"
+reports_directory: "reports"
